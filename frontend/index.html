@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Share Splitter</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header>
+      <h1>💸 Share Splitter</h1>
+      <p class="subtitle">Split bills. Track who owes what. Settle up.</p>
+    </header>
+
+    <!-- Step 1: Create / reset group -->
+    <section class="card" id="setup-card">
+      <h2>1. Group members</h2>
+      <div class="row">
+        <input
+          type="text"
+          id="member-names"
+          placeholder="Enter names separated by commas e.g. A, B, C"
+        />
+        <button id="create-group-btn">Create Group</button>
+      </div>
+      <p class="hint">Any number of members is supported (2 or more).</p>
+      <p class="error" id="setup-error"></p>
+    </section>
+
+    <!-- Step 2: Add expense -->
+    <section class="card" id="expense-card" hidden>
+      <h2>2. Add an expense</h2>
+
+      <div class="row">
+        <label>
+          Paid by
+          <select id="paid-by"></select>
+        </label>
+        <label>
+          Total amount
+          <input type="number" id="total-amount" min="0" step="0.01" placeholder="e.g. 300" />
+        </label>
+        <label>
+          Split type
+          <select id="split-type">
+            <option value="EQUAL">Equal</option>
+            <option value="EXACT">Exact amounts</option>
+            <option value="PERCENT">Percentage</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="row">
+        <label>
+          Note (optional)
+          <input type="text" id="expense-note" placeholder="e.g. Dinner" />
+        </label>
+      </div>
+
+      <div id="inputs-container"></div>
+
+      <button id="add-expense-btn">Add Expense</button>
+      <p class="error" id="expense-error"></p>
+    </section>
+
+    <!-- Step 3: Balances -->
+    <section class="card" id="balances-card" hidden>
+      <h2>3. Balances</h2>
+      <table id="balances-table">
+        <thead>
+          <tr><th>Member</th><th>Status</th><th>Amount</th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+
+      <button id="settle-btn">Show settle-up plan</button>
+      <div id="settle-result"></div>
+    </section>
+
+    <!-- History -->
+    <section class="card" id="history-card" hidden>
+      <h2>Expense history</h2>
+      <ul id="history-list"></ul>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
